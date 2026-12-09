@@ -79,7 +79,7 @@ img{display:block;max-width:100%}
 
 /* sections */
 section{position:relative;padding:120px 0}
-main>section:not(.hero):not(#partner)::before{content:"";position:absolute;top:0;left:50%;width:min(760px,82%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,181,71,.55),transparent);box-shadow:0 0 12px rgba(255,140,50,.45)}
+main>section:not(.hero):not(#alma)::before{content:"";position:absolute;top:0;left:50%;width:min(760px,82%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,181,71,.55),transparent);box-shadow:0 0 12px rgba(255,140,50,.45)}
 .head{max-width:640px;margin-bottom:52px}
 .head.center{margin-left:auto;margin-right:auto;text-align:center}
 h2{font-size:clamp(30px,4.2vw,50px);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
@@ -171,8 +171,19 @@ h2{font-size:clamp(30px,4.2vw,50px);line-height:1.1;font-weight:800;letter-spaci
 .partner h3{font-size:22px;margin-bottom:6px}
 .partner small{display:block;color:var(--amber);font-size:14px;margin-top:10px}
 .pright{display:flex;flex-direction:column;align-items:center;gap:14px}
-.vlogo{background:#fff;border-radius:16px;padding:16px 26px}
+.vlogo{color:#1a1a1a;font-weight:800;font-size:16px;letter-spacing:.06em;background:#fff;border-radius:16px;padding:16px 26px}
 .vlogo img{height:44px;width:auto}
+.alma-card{justify-content:flex-start;align-items:stretch;gap:34px;padding:22px}
+.aphoto{position:relative;flex:none;width:230px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#141416;border:1px solid var(--line)}
+.aphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.aphoto::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.55) 45%,transparent)}
+.aname{position:absolute;left:16px;right:14px;bottom:14px;z-index:1}
+.aname b{display:block;font-size:17px;line-height:1.2;letter-spacing:.01em;color:#fff}
+.aname span{display:block;margin-top:4px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--ember)}
+.atext{flex:1;min-width:240px;display:flex;flex-direction:column;justify-content:center;padding:8px 14px 8px 0}
+.alogo img{width:150px;height:auto;margin-bottom:16px}
+@media (max-width:640px){.alma-card{flex-direction:column;align-items:center;text-align:center;gap:22px}.aphoto{width:100%;max-width:300px}.atext{padding:0 6px 8px;align-items:center}.alogo img{width:130px}}
+.atext .plink{display:inline-block;margin-top:12px}
 .plink{font-weight:700;font-size:15px;color:var(--amber)}
 
 /* faq */
@@ -292,6 +303,23 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:15px}
   </div>
 </section>
 
+<section id="alma" style="padding:8px 0 0">
+  <div class="wrap">
+    <a class="partner alma-card edge spot reveal" href="https://almai.id/ia/ayung-putra-ramadhan" target="_blank" rel="noopener">
+      <div class="aphoto">
+        <img src="assets/foto-ayung.webp" alt="Foto Ayung Putra Ramadhan" width="640" height="800" loading="lazy" onerror="this.style.display='none'">
+        <div class="aname"><b>AYUNG PUTRA RAMADHAN</b><span>INTRODUCING ADVISOR</span></div>
+      </div>
+      <div class="atext">
+        <div class="alogo"><img src="assets/alma.webp" alt="Almai, PT. Alma Indonesia Raya" width="480" height="162" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Almai',style:'display:block;font-size:30px;letter-spacing:-.02em;margin-bottom:12px'}))"></div>
+        <h3>Terdaftar sebagai Introducing Advisor di PT. Alma Indonesia Raya</h3>
+        <p>Sedang menjalani Challenge menuju sertifikasi CWPA.</p>
+        <span class="plink">Lihat profil saya di Alma</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 <section id="materi">
   <div class="wrap">
     <div class="head center reveal">
@@ -354,8 +382,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:15px}
     </div>
     <ol class="steps" id="steps">
       <li class="reveal"><b>Klik Yuk gabung</b><span>Kamu langsung terhubung ke @vinnnix_admin_bot.</span></li>
-      <li class="reveal"><b>Daftar akun broker</b><span>Pakai link dari bot, lalu selesaikan verifikasi.</span></li>
-      <li class="reveal"><b>Kirim email &amp; UID</b><span>Bot bakal cek data akunmu.</span></li>
+      <li class="reveal"><b>Selesaikan verifikasi</b><span>Ikuti arahan dari bot.</span></li>
+      <li class="reveal"><b>Bot cek data kamu</b><span>Bot memastikan datanya sesuai.</span></li>
       <li class="reveal"><b>Masuk grup</b><span>Lolos cek, kamu dapat link grup internal.</span></li>
     </ol>
   </div>
@@ -369,29 +397,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:15px}
   <p class="note wrap">Hasil setiap orang berbeda. Hasil masa lalu tidak menjamin hasil di masa depan.</p>
 </section>
 
-<section id="partner" style="padding-top:30px">
-  <div class="wrap">
-    <a class="partner edge spot reveal" href="https://www.vtg-mkt-apac.com/id/open-live-account/?affid=MjY0NjYxMjk=&amp;invitecode=xr8uQwkQ" target="_blank" rel="noopener sponsored">
-      <div>
-        <h3>Broker partner kami</h3>
-        <p>Buka akun trading di Vantage lewat link resmi kami.</p>
-        <small>Setelah daftar, kirim email &amp; UID ke @vinnnix_admin_bot buat masuk grup.</small>
-      </div>
-      <div class="pright">
-        <div class="vlogo"><img src="assets/vantage.webp" alt="Vantage"></div>
-        <span class="plink">Daftar di Vantage</span>
-      </div>
-    </a>
-  </div>
-</section>
-
 <section id="faq">
   <div class="wrap">
     <div class="head center reveal"><h2>Yang sering ditanyain</h2></div>
     <div class="faq reveal">
       <details><summary>Saya pemula, bisa ikut?<i class="pm"></i></summary><p>Bisa banget. Materinya dimulai dari dasar, jadi kamu bisa ikuti pelan-pelan.</p></details>
-      <details><summary>Broker apa yang dipakai?<i class="pm"></i></summary><p>Kita pakai Vantage sebagai broker partner. Link pendaftarannya ada di atas, atau dikasih langsung sama bot.</p></details>
-      <details><summary>Saya sudah punya akun di broker/IB lain, gimana?<i class="pm"></i></summary><p>Bisa pindah IB. Ketik PINDAH IB di @vinnnix_admin_bot, nanti dikasih panduannya.</p></details>
+      <details><summary>Gabungnya lewat mana?<i class="pm"></i></summary><p>Klik tombol Yuk gabung, nanti kamu terhubung ke bot Telegram kami yang memandu langkah selanjutnya.</p></details>
       <details><summary>Ada jaminan profit?<i class="pm"></i></summary><p>Nggak ada. Kita fokus ke edukasi, disiplin, dan manajemen risiko. Keputusan trading sepenuhnya tanggung jawab masing-masing.</p></details>
     </div>
   </div>
@@ -420,7 +431,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:15px}
         <a href="https://x.com/vinnn_ix" target="_blank" rel="noopener" aria-label="X"><svg><use href="#i-x"/></svg></a>
       </div>
     </div>
-    <p class="risk">Trading forex dan CFD berisiko tinggi dan bisa menyebabkan kehilangan seluruh modal. Konten di situs ini untuk edukasi, bukan saran atau ajakan investasi. vinnn.ix Trading Forum adalah partner independen dan bukan bagian dari Vantage.</p>
+    <p class="risk">Trading forex dan CFD berisiko tinggi dan bisa menyebabkan kehilangan seluruh modal. Konten di situs ini untuk edukasi, bukan saran atau ajakan investasi.</p>
     <p class="copy">© 2026 vinnn.ix Trading Forum</p>
   </div>
 </footer>
@@ -477,10 +488,13 @@ const LAND=[82.2,-41.9,81.6,-54.3,80.6,-46.7,80.3,-26.6,79.7,-39.0,79.2,-51.4,78
     const items = list.length ? list.map(real) : Array.from({length:n}, ph);
     const html = items.join(''); document.getElementById(id).innerHTML = html + html;
   };
-  fill('track1', TESTIMONI,
+  /* tahan banting: kalau data-testimoni.js tidak ada, pakai kartu contoh */
+  const DT = typeof TESTIMONI !== 'undefined' ? TESTIMONI : [];
+  const DBA = typeof BEFORE_AFTER !== 'undefined' ? BEFORE_AFTER : [];
+  fill('track1', DT,
     t => `<figure class="tcard"><div class="tshot"><img src="${t.gambar}" alt="Testimoni ${t.nama}" loading="lazy"></div><figcaption class="tbody"><q>${t.kutipan}</q><small>${t.nama}</small></figcaption></figure>`,
     () => `<figure class="tcard" aria-hidden="true"><div class="tshot">Screenshot testimoni tampil di sini</div><figcaption class="tbody"><q>Kutipan singkat dari member.</q><small>Inisial nama, member sejak tahun</small></figcaption></figure>`, 4);
-  fill('track2', BEFORE_AFTER,
+  fill('track2', DBA,
     t => `<figure class="bacard"><div class="ba"><div><em>Before</em><img src="${t.before}" alt="Before ${t.judul}" loading="lazy"></div><div><em>After</em><img src="${t.after}" alt="After ${t.judul}" loading="lazy"></div></div><figcaption class="tbody"><small>${t.judul}</small></figcaption></figure>`,
     () => `<figure class="bacard" aria-hidden="true"><div class="ba"><div><em>Before</em>Grafik sebelum</div><div><em>After</em>Grafik sesudah</div></div><figcaption class="tbody"><small>Pair, tanggal</small></figcaption></figure>`, 3);
 
